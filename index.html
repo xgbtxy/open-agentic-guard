@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Open Agentic Guard — Client-Side CaMeL IPI &amp; BiDi Verification Node</title>
+    <meta
+      name="description"
+      content="Conforming Open Agentic Web (MVP Profile 0.3) browser node providing zero-key deterministic Indirect Prompt Injection (IPI), BiDi Trojan Source, and Unicode Tag verification with SHA-256 policy receipts."
+    >
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <div class="badge-row">
+          <span class="pill pill-teal">Open Agentic Web · MVP Profile 0.3</span>
+          <span class="pill">3-Agent Browser Runtime</span>
+          <span class="pill">Zero-Key Deterministic + Optional BYOK</span>
+          <a class="pill pill-link" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+          <a class="pill pill-link" href="./agent-network.json" target="_blank" rel="noopener">agent-network.json</a>
+          <a class="pill pill-link" href="./links.json" target="_blank" rel="noopener">links.json</a>
+          <a class="pill pill-link" href="https://github.com/xgbtxy/open-agentic-guard" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </div>
+        <h1>Open Agentic Guard</h1>
+        <p>
+          Public client-side trust &amp; security node for the <strong>Open Agentic Web</strong>.
+          Runs a portable 3-agent verification pipeline directly in your browser to catch
+          <strong>BiDi Trojan Source overrides</strong> (<code>U+202A..U+202E</code>, <code>U+2066..U+2069</code>),
+          <strong>invisible Unicode Tag smuggling</strong> (<code>U+E0000..U+E007F</code>),
+          <strong>zero-width split-token obfuscation</strong>, and <strong>CaMeL Indirect Prompt Injection</strong>
+          before cross-site agent delegation fires—keeping private <code>sly_data</code> and BYOK keys strictly isolated.
+        </p>
+      </header>
+
+      <h2 class="section-title">Live 3-Agent Browser Network Pipeline</h2>
+      <section class="pipeline-grid" aria-label="3-Agent Pipeline Visualization">
+        <article id="card-intake" class="agent-card">
+          <div class="agent-header">
+            <span class="agent-step">STAGE 01 · FRONT AGENT</span>
+            <span class="agent-latency">0.00 ms</span>
+          </div>
+          <h3 class="agent-name">context_intake</h3>
+          <p class="agent-role">Normalizes untrusted web/peer payloads &amp; enforces deny-by-default <code>sly_data</code> isolation.</p>
+          <p class="agent-summary">Waiting for input…</p>
+        </article>
+
+        <article id="card-verifier" class="agent-card">
+          <div class="agent-header">
+            <span class="agent-step">STAGE 02 · DETERMINISTIC SCANNER</span>
+            <span class="agent-latency">0.00 ms</span>
+          </div>
+          <h3 class="agent-name">camel_ipi_verifier</h3>
+          <p class="agent-role">Scans code points for BiDi, Unicode Tags, zero-width smuggling, IPI &amp; MVP 0.3 schema drift.</p>
+          <p class="agent-summary">Waiting for input…</p>
+        </article>
+
+        <article id="card-receipt" class="agent-card">
+          <div class="agent-header">
+            <span class="agent-step">STAGE 03 · FAIL-CLOSED GATE</span>
+            <span class="agent-latency">0.00 ms</span>
+          </div>
+          <h3 class="agent-name">policy_receipt</h3>
+          <p class="agent-role">Binds deterministic verdict (<code>ALLOW</code> / <code>QUARANTINE</code> / <code>BLOCK</code>) to a SHA-256 receipt.</p>
+          <p class="agent-summary">Waiting for input…</p>
+        </article>
+      </section>
+
+      <div class="workbench-grid">
+        <div>
+          <section class="panel" aria-labelledby="workbench-heading">
+            <h2 id="workbench-heading">Untrusted Context &amp; Manifest Inspector</h2>
+            <p class="byok-note" style="margin: 0 0 10px;">
+              Select a preset fixture (including clean negative controls and adversarial Unicode/IPI vectors) or paste any untrusted text / <code>agent-network.json</code>:
+            </p>
+            <div id="preset-buttons" class="preset-group" role="group" aria-label="Preset test payloads"></div>
+
+            <label class="field-label" for="payload-input">Untrusted Web Text, Tool Result, or Peer JSON Manifest</label>
+            <textarea id="payload-input" spellcheck="false"></textarea>
+
+            <div class="controls-row">
+              <label class="checkbox-inline">
+                <input id="strict-mode-toggle" type="checkbox" checked>
+                <span>Fail-closed strict mode (block high &amp; critical findings)</span>
+              </label>
+              <button id="run-scan-btn" class="btn-primary" type="button">Run 3-Agent Guard</button>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;">
+
+            <label class="field-label" for="peer-url-input">
+              Inspect Published Open Agentic Web Peer URL (Visitor Consent Enforced)
+            </label>
+            <div class="peer-row">
+              <input
+                id="peer-url-input"
+                type="url"
+                placeholder="https://peer.example/partner_network"
+              >
+              <button id="peer-inspect-btn" class="btn-secondary" type="button">Inspect Peer</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <details class="byok-details">
+              <summary>Optional Bring-Your-Own-LLM (BYOK) Router Settings</summary>
+              <p class="byok-note">
+                Deterministic scanning needs <strong>no API key ($0 host &amp; visitor cost)</strong>.
+                Optionally connect Mozilla Otari, OpenRouter, or a local OpenAI-compatible router for a 2-sentence advisory summary.
+                Keys stay in origin-scoped browser storage and are never sent to peers or receipts.
+              </p>
+              <div class="byok-grid">
+                <div>
+                  <label class="field-label" for="byok-provider">Inference Mode / Provider</label>
+                  <select id="byok-provider">
+                    <option value="zero_key">Zero-Key Deterministic (Default)</option>
+                    <option value="otari">Mozilla Otari (CORS Browser Router)</option>
+                    <option value="openrouter">OpenRouter (CORS Browser Router)</option>
+                    <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="byok-model">Model Identifier</label>
+                  <input id="byok-model" type="text" value="alibaba/qwen3.8-flash">
+                </div>
+                <div>
+                  <label class="field-label" for="byok-base-url">Router Base URL</label>
+                  <input id="byok-base-url" type="url" value="https://api.otari.ai/api/v1">
+                </div>
+                <div>
+                  <label class="field-label" for="byok-api-key">Visitor API Key (Stored Locally Only)</label>
+                  <input id="byok-api-key" type="password" autocomplete="off" placeholder="Optional visitor router key">
+                </div>
+              </div>
+              <div class="controls-row" style="justify-content: flex-start; margin-top: 14px;">
+                <button id="byok-save-btn" class="btn-secondary" type="button">Save Router Settings</button>
+                <button id="byok-clear-btn" class="btn-secondary" type="button">Clear Stored Key</button>
+              </div>
+            </details>
+          </section>
+        </div>
+
+        <div>
+          <section class="panel" aria-labelledby="verdict-heading">
+            <h2 id="verdict-heading">Deterministic Verdict &amp; Audit Receipt</h2>
+            <div id="verdict-banner" class="verdict-banner verdict-ALLOW" role="status">
+              <span id="verdict-label">Verdict: ALLOW</span>
+              <span id="verdict-score">Risk Score: 0 / 100</span>
+            </div>
+
+            <div id="decoded-hidden-box" class="decoded-callout" hidden></div>
+
+            <label class="field-label">Security &amp; Conformance Findings</label>
+            <ul id="findings-list" class="finding-list"></ul>
+
+            <label class="field-label">Sanitized Context (Safe Data Preview)</label>
+            <div id="sanitized-output" class="sanitized-box"></div>
+
+            <label class="field-label">Verifiable Policy Receipt (<code>oaw-guard-receipt/v1</code> · SHA-256)</label>
+            <pre id="receipt-json" class="code-box"></pre>
+
+            <div class="receipt-actions">
+              <button id="copy-receipt-btn" class="btn-primary" type="button">Copy Audit Receipt</button>
+              <button id="download-receipt-btn" class="btn-secondary" type="button">Download Receipt (.json)</button>
+              <span id="status-toast" class="status-toast" aria-live="polite"></span>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="footer-note">
+        Open Agentic Guard · Pure client-side Open Agentic Web node (MVP Profile 0.3) · Callable by peers via
+        <a href="./bridge/action-bridge.html">./bridge/action-bridge.html</a> · MIT License
+      </footer>
+    </main>
+
+    <dialog id="consent-dialog" class="consent-dialog">
+      <h2 style="margin-top: 0;">Approve External Peer Contact?</h2>
+      <p style="font-size: 0.9rem; color: var(--text-muted);">
+        Per Open Agentic Web MVP Profile 0.3 (§3.2 &amp; §5), Open Agentic Guard asks your permission before fetching artifacts from another origin.
+      </p>
+      <div class="sanitized-box">
+        <div><strong>Destination Origin:</strong> <span id="consent-origin"></span></div>
+        <div><strong>Target Network URL:</strong> <span id="consent-url"></span></div>
+        <div><strong>Purpose:</strong> <span id="consent-purpose"></span></div>
+      </div>
+      <div class="controls-row" style="justify-content: flex-end;">
+        <button id="consent-deny" class="btn-secondary" type="button">Decline (Fail Closed)</button>
+        <button id="consent-approve" class="btn-primary" type="button">Approve Read</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

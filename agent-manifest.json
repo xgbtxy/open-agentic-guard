@@ -1,0 +1,80 @@
+{
+  "brand": "Open Agentic Guard",
+  "networks": [
+    {
+      "name": "open_agentic_guard",
+      "front_man": "context_intake",
+      "hocon": "./agent-network.json",
+      "description": "Deterministic client-side CaMeL Indirect Prompt Injection (IPI), BiDi Trojan Source, and Unicode Tag verification node for Open Agentic Websites (MVP Profile 0.3).",
+      "tags": [
+        "security",
+        "trust-verification",
+        "prompt-injection-guard",
+        "mvp-profile-0.3"
+      ],
+      "sample_queries": [
+        "Scan untrusted web or peer-agent text for hidden BiDi overrides and Unicode Tag smuggling.",
+        "Audit an Open Agentic Web manifest and network JSON for MVP Profile 0.3 conformance.",
+        "Generate a SHA-256 verifiable policy receipt with deny-by-default sly_data isolation."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "default_mode": "deterministic-zero-key"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs 100% locally in the visitor's browser by default; any external manifest inspection requires explicit per-origin visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "open_agentic_guard",
+    "front_man": "context_intake",
+    "available": false,
+    "reason": "Static browser-first bundle; peer sites invoke read-only verification actions via ./bridge/action-bridge.html."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "open_agentic_guard",
+        "front_man": "context_intake",
+        "aliases": [
+          "open_agentic_guard",
+          "context_intake"
+        ],
+        "url": "open_agentic_guard"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "scan_untrusted_context",
+      "audit_agent_network",
+      "get_guard_capabilities"
+    ]
+  }
+}

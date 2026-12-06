@@ -5,7 +5,8 @@
 [![Spec: Open Agentic Web MVP 0.3](https://img.shields.io/badge/Open_Agentic_Web-MVP_Profile_0.3-0f766e)](./agent-manifest.json)
 
 **Live Agentic Web Node:** [`https://xgbtxy.github.io/open-agentic-guard/`](https://xgbtxy.github.io/open-agentic-guard/)  
-**Published Peer Network URL:** `https://xgbtxy.github.io/open-agentic-guard/open_agentic_guard`
+**Published Peer Network URL:** `https://xgbtxy.github.io/open-agentic-guard/open_agentic_guard`  
+**Upstream Directory:** Merged upstream into [`cognizant-ai-labs/agentic-web#152`](https://github.com/cognizant-ai-labs/agentic-web/pull/152) (`agentic_websites.md`).
 
 **Open Agentic Guard** is a zero-dependency, client-side security and trust verification node built for the **Open Agentic Web** ([Worldwide Agentic Web MVP Specification Profile 0.3](https://github.com/cognizant-ai-labs/agentic-web)). It executes a 3-agent verification pipeline directly in the visitor's browser—requiring **zero server-side code and $0 LLM API spend**—to inspect untrusted web text, tool responses, and peer `.json` agent networks before cross-site agent delegation occurs.
 

@@ -96,6 +96,11 @@ npx serve . -l 8080
 # or: python -m http.server 8080
 ```
 
+## Support
+
+If this project helps your agentic workflow, please consider starring the repo on GitHub.  
+More tools & notes: [xgbtxy.github.io](https://xgbtxy.github.io/) · MIT open-source (always free) — [Sponsor / Tip](https://xgbtxy.github.io/tip.html).
+
 ## License
 
 Released under the [MIT License](./LICENSE).
